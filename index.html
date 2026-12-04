@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMMS - Exam Malpractice Management System</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loginPage">
+  <div class="login-card">
+    <h2>EMMS Login</h2>
+    <p>Exam Malpractice Management System<br>Kisii University</p>
+    <label>Select Actor</label>
+    <select id="role">
+      <option value="Student">Student</option>
+      <option value="Invigilator">Invigilator</option>
+      <option value="Lecturer">Lecturer</option>
+      <option value="Security">Security</option>
+    </select>
+    <label>ID / Registration No</label>
+    <input id="uid" type="text" placeholder="e.g. IN00/00000/00">
+    <label>Password</label>
+    <input id="pwd" type="password" placeholder="Enter password">
+    <button onclick="login()">LOGIN</button>
+    <div class="hint">Student=view only, Invigilator=can report</div>
+  </div>
+</div>
+
+<div id="dashboardPage">
+  <div class="header">
+    <h1>EMMS Dashboard - Exam Malpractice</h1>
+    <div><span class="badge" id="roleBadge">Invigilator</span> <button onclick="logout()" style="margin-left:10px;padding:5px 10px;border-radius:5px;border:1px solid #ccc;cursor:pointer">Logout</button></div>
+  </div>
+
+  <div class="top-row">
+    <div class="card blue"><h3>Total Scanned Today</h3><div class="num">210</div><small>All exam halls</small></div>
+    <div class="card green"><h3>Cleared</h3><div class="num">196</div></div>
+    <div class="card orange"><h3>BEEP - Phone/Material</h3><div class="num">6</div><small></div>
+    <div class="card red"><h3>SUSPICIOUS</h3><div class="num">8</div><small></div>
+  </div>
+
+  <div class="flex-wrap">
+    <div class="panel" style="flex:1.5">
+      <h3>Malpractice Cases per Academic Department</h3>
+      <div class="bar-row"><div class="bar-label">Computing</div><div class="bar red" style="width:80%">8 cases</div></div>
+      <div class="bar-row"><div class="bar-label">Business</div><div class="bar yellow" style="width:40%">4 cases</div></div>
+      <div class="bar-row"><div class="bar-label">Education</div><div class="bar" style="width:20%">2 cases</div></div>
+      <div class="bar-row"><div class="bar-label">Engineering</div><div class="bar red" style="width:50%">5 cases</div></div>
+    </div>
+    <div class="panel">
+      <h3>Department Breakdown & Actors</h3>
+      <div class="dept-item"><span><b>Computing & Informatics</b><br><small>Invigilator: Dr. Mwenda | 68 students</small></span><span style="color:#dc2626;font-weight:700">8 cases</span></div>
+      <div class="dept-item"><span><b>Business Studies</b><br><small>Invigilator: Ms. Wanja | 72 students</small></span><span style="color:#ca8a04;font-weight:700">4 cases</span></div>
+      <div class="dept-item"><span><b>Education</b><br><small>Invigilator: Mr. Kim | 40 students</small></span><span>2 cases</span></div>
+      <div class="dept-item"><span><b>Engineering</b><br><small>Invigilator: Eng. Otieno | 30 students</small></span><span style="color:#dc2626;font-weight:700">5 cases</span></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h3>Recent Incidents - Live Scan Log</h3>
+    <table id="logTable">
+      <thead><tr><th>Time</th><th>Reg No</th><th>Dept</th><th>Unit</th><th>Reported By</th><th>Status</th><th>Handled By</th></tr></thead>
+      <tbody>
+        <tr><td>09:12 AM</td><td>IN00/00000/00</td><td>Computing</td><td>MATH 240</td><td>Dr. Mwenda</td><td><span class="status CLEAR">CLEAR</span></td><td>-</td></tr>
+        <tr><td>09:15 AM</td><td>BS00/00000/25</td><td>Business</td><td>BM 101</td><td>Ms. Wanja</td><td><span class="status BEEP">BEEP</span></td><td>Security B</td></tr>
+        <tr><td>09:18 AM</td><td>IN00/00000/00</td><td>Computing</td><td>COMP 100</td><td>Dr. Mwenda</td><td><span class="status SUSPICIOUS">SUSPICIOUS</span></td><td>Lecturer</td></tr>
+      </tbody>
+    </table>
+    <div class="actions" id="actionBtns">
+      <button class="btn-clear" onclick="addCase('CLEAR')">CLEAR</button>
+      <button class="btn-beep" onclick="addCase('BEEP')">BEEP - Phone Found</button>
+      <button class="btn-susp" onclick="addCase('SUSPICIOUS')">SUSPICIOUS</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function login(){
+  const role = document.getElementById('role').value;
+  const uid = document.getElementById('uid').value || 'Guest';
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('dashboardPage').style.display='block';
+  document.getElementById('roleBadge').innerText = role + ' - ' + uid;
+  const btns = document.getElementById('actionBtns');
+  if(role==='Student'){btns.style.display='none';} else {btns.style.display='block';}
+}
+function logout(){
+  document.getElementById('dashboardPage').style.display='none';
+  document.getElementById('loginPage').style.display='flex';
+}
+function addCase(status){
+  const tbody = document.querySelector('#logTable tbody');
+  const now = new Date().toLocaleTimeString();
+  const reg = 'IN00/000/25'
+  const row = document.createElement('tr');
+  row.innerHTML = `<td>${now}</td><td>${reg}</td><td>Computing</td><td>COMP 100</td><td>Invigilator (You)</td><td><span class="status ${status}">${status}</span></td><td>${status==='CLEAR'?'-':'Security Team'}</td>`;
+  tbody.prepend(row);
+}
+</script>
+</body>
+</html>
